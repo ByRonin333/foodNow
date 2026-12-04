@@ -1,0 +1,201 @@
+ion-content {
+    --background: var(--fn-background);
+    color: var(--fn-text);
+}
+
+ion-list {
+    background: var(--fn-surface);
+    border-radius: var(--fn-radius-md);
+}
+
+ion-item {
+    --background: var(--fn-surface);
+    --color: var(--fn-text);
+    text-align: left;
+}
+
+ion-label {
+    color: var(--fn-text);
+}
+
+ion-toolbar {
+    --background: var(--ion-color-primary);
+    --color: #ffffff;
+}
+
+ion-button {
+    min-height: var(--fn-touch-target);
+}
+
+.span ion-label {
+    gap: 2px;
+}
+
+.span ion-icon{
+    margin-left: 10px;
+}
+
+.delivery-text{
+    color: var(--fn-text-muted);
+}
+
+.delivery-text ion-icon{
+    margin-right: 10px;
+}
+
+/* Títol de l'aplicació */
+.app-title {
+    font-weight: 800;
+}
+
+/* Títol de pàgina */
+.page-title {
+    font-size: var(--fn-font-5);
+    font-weight: 800;
+    color: var(--fn-text);
+}
+
+/* Subtitle de pàgina */
+.page-subtitle {
+    font-size: var(--fn-font-1);
+    line-height: var(--fn-line-height);
+    color: var(--fn-text-muted);
+}
+
+/* Botó */
+.theme-button {
+    --background: var(--fn-surface);
+    --color: var(--fn-text);
+    --border-radius: 12px;
+    --padding-start: 12px;
+    --padding-end: 12px;
+
+    min-width: var(--fn-touch-target);
+    min-height: var(--fn-touch-target);
+
+    margin-right: 10px;
+}
+
+.theme-button ion-icon {
+    font-size: 24px;
+}
+
+/* Barra de búsqueda */
+.restaurant-search {
+    --background: var(--fn-surface);
+    --color: var(--fn-text);
+    --placeholder-color: var(--fn-text-muted);
+    --border-radius: var(--fn-radius-md);
+
+    padding-inline: 0;
+    margin-bottom: var(--fn-space-3);
+}
+
+/* Contador de restaurants */
+.restaurant-counter {
+    --background: transparent;
+    --color: var(--fn-text);
+
+    font-size: 14px;
+    margin-bottom: var(--fn-space-2);
+}
+
+/* Estats buits */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--fn-text);
+}
+
+.empty-state h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.empty-state p {
+    font-size: var(--fn-font-1);
+    line-height: var(--fn-line-height);
+}
+
+/* Columna: permite que la tarjeta se estire */
+.restaurant-col {
+    display: flex;
+}
+
+/* Carta de restaurant en llista */
+.restaurant-list-card {
+    background: var(--fn-surface);
+    border-radius: var(--fn-radius-lg);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.restaurant-list-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Nom del restaurant */
+.restaurant-name {
+    font-size: var(--fn-font-3);
+    font-weight: 800;
+}
+
+.cuisine-div {
+    margin-bottom: 20px;
+}
+
+.cuisine-chip {
+    color: var(--fn-text-muted);
+    background-color: var(--fn-surface);
+}
+
+.toggle-isOpen-div {
+    margin-bottom: 40px;
+}
+
+.toggle-isOpen {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Informació del restaurant */
+.restaurant-list-card ion-item {
+    --background: var(--fn-surface);
+    --color: var(--fn-text);
+    --inner-padding-start: var(--fn-space-2);
+}
+
+/* Imatge */
+.restaurant-image {
+    padding: var(--fn-space-2);
+}
+
+.restaurant-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: var(--fn-radius-md);
+    display: block;
+}
+
+/* Labels Info*/
+.item-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 2px;
+}
+
+.item-info ion-label {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 2px;
+}

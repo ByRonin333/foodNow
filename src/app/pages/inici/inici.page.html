@@ -1,0 +1,93 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title class="app-title">FoodNow</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleTheme()" class="theme-button">
+
+        <ion-icon [name]="darkMode ? 'sunny-outline' : 'moon-outline'" slot="icon-only"></ion-icon>
+
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-text class="delivery-text"><ion-icon name="location-outline"></ion-icon>Lliurar a <b>Carrer Major, 12 · Carlet</b></ion-text>
+  <h1 class="page-title">Què et ve de gust hui?</h1>
+
+  <ion-searchbar class="restaurant-search" animated="true" placeholder="Busca per nom o cuina" [(ngModel)]="searchTerm"
+    (ionInput)="searchRestaurant()"></ion-searchbar>
+
+  <div class="cuisine-div">
+    @for (item of cuisines; track $index) {
+      <ion-chip class="cuisine-chip" [class.cuisine-chip-selected]="selectedCuisine === item" (click)="selectCuisine(item)">{{item}}</ion-chip>
+    } @empty { 
+
+    }
+  </div>
+
+  <div class="toggle-isOpen-div">
+    <ion-toggle class="toggle-isOpen" [(ngModel)]="isOpen" (ionChange)="searchRestaurant()">Només oberts</ion-toggle>
+  </div>
+
+  @if (restaurants.length === 0) {
+  <!-- Empty state -->
+  <div class="empty-state">
+    <ion-text color="medium">
+      <p>Encara no hi ha cap restaurant a la llista.</p>
+    </ion-text>
+  </div>
+  } @else if (restaurantsSearched.length === 0) {
+  <div class="empty-state">
+    <ion-text color="medium">
+      @if (isOpen) {
+        <p>No hi ha cap restaurant obert ara mateixa</p>
+      } @else if (searchTerm.trim() !== '') {
+        <p>No hi ha cap restaurant que coincidisca amb "{{ searchTerm }}"</p>
+      } @else {
+        <p>No hi ha cap restaurant amb aquests filtres</p>
+      }
+    </ion-text>
+  </div>
+  } @else {
+
+  <!-- KATA -->
+  <h2 class="page-title">Restaurants a prop</h2>
+  <p class="page-subtitle">
+    {{restaurantsCount}} restaurants
+  </p>
+
+  <ion-grid>
+    <ion-row>
+      @for (item of restaurantsSearched; track $index) {
+
+      <ion-col class="restaurant-col" size="12" size-md="6" size-lg="2">
+        <ion-card class="restaurant-list-card">
+          <ion-card-content>
+            <div class="restaurant-image">
+              <ion-label><img src="{{item.image}}" alt="Imagen del restaurante" width="200" height="150"></ion-label>
+            </div>
+            <ion-card-header>
+              <ion-label class="restaurant-name">{{item.name}}</ion-label>
+            </ion-card-header>
+
+            <ion-item lines="none" class="cuisine">
+              <ion-label>{{item.cuisine}}</ion-label>
+            </ion-item>
+
+            <span class="span">
+              <ion-label><ion-icon name="star-outline"></ion-icon> {{item.rating}}</ion-label> <ion-label><ion-icon
+                  name="time-outline"></ion-icon> {{item.deliveryTime}} min</ion-label> <ion-label><ion-icon
+                  name="bicycle-outline"></ion-icon> {{item.deliveryCost}}€</ion-label>
+            </span>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+  }
+
+</ion-content>  
